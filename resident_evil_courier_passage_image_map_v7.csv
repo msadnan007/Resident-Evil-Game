@@ -1,0 +1,29 @@
+﻿passage,image_file,source,notes,bytes
+start,start.jpg,generated_start_dispatch,Generated dispatch-yard still; no start_dispatch file was in the uploaded ZIP.,240977
+ending_quiet_life,ending_quiet_life.jpg,user:ending_quiet_life,Exact filename match from uploaded ZIP.,200752
+mountain_road,mountain_road.jpg,user:mountain_road,Exact filename match from uploaded ZIP.,206835
+wilson_crash,wilson_crash.jpg,user:wilson_crash,Exact filename match from uploaded ZIP.,241744
+city_blockade_bypass,city_blockade_bypass.jpg,user:farm_gate_ram.png,"The file visibly depicts the snowy mountain-pass tunnel approach, so it is assigned here rather than to the farmhouse gate passage.",224434
+farmhouse_arrival,farmhouse_arrival.jpg,user:farmhouse_arrival,Exact filename match from uploaded ZIP.,253636
+farm_gate_ram,farm_gate_ram.jpg,existing:farm_gate_ram,Uses the earlier distinct farmhouse-gate still; the newly uploaded file with this name actually depicts a snowy tunnel approach.,242691
+farm_gate_key,farm_gate_key.jpg,existing:farm_gate_key,Existing distinct farm-gate still; no farm_gate_key file was supplied.,233727
+tunnel_rv,tunnel_rv.jpg,user:tunnel_rv,Exact filename match from uploaded ZIP.,196882
+tunnel_bitten,tunnel_bitten.jpg,user:tunnel_bitten,Exact filename match from uploaded ZIP.,231184
+tunnel_clean,tunnel_clean.jpg,existing:tunnel_clean,Existing RV still; no tunnel_clean file was supplied.,221997
+survivors_alley,survivors_alley.jpg,user:survivors_alley,Exact filename match from uploaded ZIP.,260586
+sewer_escape_delayed,sewer_escape_delayed.jpg,user:sewer_escape_delayed,Exact filename match from uploaded ZIP.,228589
+sewer_escape_fast,sewer_escape_fast.jpg,existing:sewer_escape_fast,Existing sewer still; no sewer_escape_fast file was supplied.,220097
+rooftop_voicemail,rooftop_voicemail.jpg,user:rooftop_voicemail,Exact filename match from uploaded ZIP.,232242
+hospital_lobby,hospital_lobby.jpg,user:hospital_lobby,Exact filename match from uploaded ZIP.,204785
+elevator_ambush,elevator_ambush.jpg,user:elevator_ambush,Exact filename match from uploaded ZIP.,205910
+stairs_ambush,stairs_ambush.jpg,existing:skybridge_survived,Closest available hospital upper-floor still; no stairs_ambush file was supplied.,206431
+check_pre_skybridge,check_pre_skybridge.jpg,existing:ending_tragic_monster,Closest available infected medical-ward still; no check_pre_skybridge file was supplied.,216493
+skybridge_climax,skybridge_climax.jpg,user:skybridge_climax,Exact filename match from uploaded ZIP.,245729
+skybridge_unarmed_dash,skybridge_unarmed_dash.jpg,existing:ending_skybridge_death,Existing distinct skybridge-threat still; no skybridge_unarmed_dash file was supplied.,234218
+ending_skybridge_death,ending_skybridge_death.jpg,user:ending_skybridge_death,Exact filename match from uploaded ZIP.,247518
+ending_turned_corridor,ending_turned_corridor.jpg,existing:ending_turned_corridor,Existing mutated-corridor still; no ending_turned_corridor file was supplied.,175924
+skybridge_survived,skybridge_survived.jpg,user:skybridge_survived,Exact filename match from uploaded ZIP.,213694
+lab_climax,lab_climax.jpg,user:lab_climax,Exact filename match from uploaded ZIP.,228143
+ending_tragic_monster,ending_tragic_monster.jpg,user:ending_tragic_monster,Exact filename match from uploaded ZIP (filename whitespace normalized).,243063
+ending_selfless_sacrifice,ending_selfless_sacrifice.jpg,existing:ending_selfless_sacrifice,Existing distinct airlock/sacrifice still; no ending_selfless_sacrifice file was supplied.,185154
+ending_true_survivor,ending_true_survivor.jpg,generated_rescue_helicopter,Generated helicopter-rescue still; no ending_true_survivor file was in the uploaded ZIP.,125919

@@ -1,0 +1,1621 @@
+:: StoryTitle
+Resident Evil: Courier
+
+:: StoryData
+{
+  "ifid": "7C1B3A52-5E0D-4F43-9A2E-4D6A8B21C0E9",
+  "format": "SugarCube",
+  "format-version": "2.36.1",
+  "start": "start",
+  "zoom": 0.6
+}
+
+:: start [nobr turning-point] {"position":"100,100","size":"100,100"}
+<div class="scene-id">TP-01 &#47;&#47; DECISION POINT 1</div>
+<h1 class="scene-title">The Double-Pay Shift <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT I</span><span>St. Jude Dispatch — 11:42 PM</span><span>CAM 01 &#47;&#47; DISPATCH LOT</span><span class="env">ENV: HEAVY SNOW</span></div>
+<<run setup.renderSceneArt("start", "CAM 01 // ST. JUDE DISPATCH — CRYO-CASE & SLEET")>>
+<<run setup.playSceneAudio("snow_dispatch")>>
+<p>Sleet rattles your windshield as your twelve-hour shift ends. Michelle’s voicemail replays on your dash:</p>
+<div class="panic">“Bryan, call me back. The test is positive—we’re having a baby.”</div>
+<p>You’re twenty-six and broke. Then dispatch crackles: rush a locked silver cryo-case forty miles up the mountain to Raccoon General. Double pay.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Take the double-pay Raccoon City job (Canon)" "mountain_road">><<set $hasCase to true>><</link>><div class="sub">Earn the money. Face Michelle at dawn.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Turn down the run and drive home to Michelle" "ending_quiet_life">><</link>><div class="sub">Go home now. Tell her the truth.</div></div>
+</div>
+/% [[mountain_road]] [[ending_quiet_life]] %/
+
+:: ending_quiet_life [nobr ending] {"position":"275,100","size":"100,100"}
+<div class="scene-id">ENDING 01 &#47;&#47; NON-CANON</div>
+<h1 class="scene-title">A Quiet Life <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>Oakridge Apartments — 12:35 AM</span><span>CAM &#47;&#47; APARTMENT WINDOW</span><span class="env">ENV: SAFE</span></div>
+<<run setup.unlockEnding("ending_quiet_life")>>
+<<run setup.renderSceneArt("ending_quiet_life", "OAKRIDGE APT — QUIET SNOWFALL OUTSIDE")>>
+<<run setup.playSceneAudio("quiet_snow")>>
+<p>You drop the dispatch mic and drive home through the snow. On the couch, you hold Michelle’s hands and admit you’re terrified—but you’re staying.</p>
+<div class="radio">MORNING NEWS: “...the Army has sealed off Raccoon City after violent riots and a chemical leak at Raccoon General...”</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↺ Rewind to Decision Point 1" "start">><</link>><div class="sub">Take the Raccoon City delivery instead</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "↻ Restart Story">><<run Engine.restart()>><</link>><div class="sub">Start a new game</div></div>
+</div>
+
+:: mountain_road [nobr turning-point] {"position":"275,250","size":"100,100"}
+<div class="scene-id">TP-02 &#47;&#47; DECISION POINT 2</div>
+<h1 class="scene-title">Crash on Route 19 <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT I</span><span>Arklay Mountain Pass — Mile 24</span><span>DASHCAM &#47;&#47; ROUTE 19</span><span class="env">ENV: WHITEOUT</span></div>
+<<run setup.renderSceneArt("mountain_road", "DASHCAM // ROUTE 19 — BLINDING WHITEOUT")>>
+<<run setup.playSceneAudio("blizzard_highway")>>
+<p>A whiteout swallows Route 19, killing your phone signal. Beside you, the cryo-case hums.</p>
+<p>A pale woman in a torn nightgown stumbles into your headlights, blood on her chin. You slam the brakes—THUD. She rolls into a snowbank, twitching.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Stop and check on the injured woman (Canon)" "wilson_crash">><</link>><div class="sub">See if she’s alive.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Panic and keep driving toward Raccoon City" "city_blockade_bypass">><<set $health to "BRUISED">><</link>><div class="sub">Don’t stop. The delivery comes first.</div></div>
+</div>
+/% [[wilson_crash]] [[city_blockade_bypass]] %/
+
+:: wilson_crash [nobr turning-point] {"position":"450,100","size":"100,100"}
+<div class="scene-id">TP-03 &#47;&#47; DECISION POINT 3</div>
+<h1 class="scene-title">Deputy Wilson’s Cruiser <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT I</span><span>Mile 26 — Pine Ridge Shoulder</span><span>BODYCAM &#47;&#47; DEP. WILSON</span><span class="env">ENV: CODE RED</span></div>
+<<run setup.renderSceneArt("wilson_crash", "BODYCAM // PINE RIDGE — OVERTURNED CRUISER")>>
+<<run setup.playSceneAudio("siren_terror")>>
+<p>Deputy Wilson locks the woman in his cruiser’s rear cage. Two miles later, she smashes through—flipping his patrol car into a ditch.</p>
+<div class="panic">Wilson lies dead in the snow beside his 9mm pistol as the woman lunges at your throat with black teeth! Your own car idles ten feet back.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Grab Wilson’s 9mm and fire wildly (Canon)" "farmhouse_arrival">><<set $hasGun to true>><<set $ammo to 6>><</link>><div class="sub">Six rounds. No time to aim.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Sprint back to your car and floor the gas" "city_blockade_bypass">><</link>><div class="sub">Leave the gun. Escape now.</div></div>
+</div>
+/% [[farmhouse_arrival]] [[city_blockade_bypass]] %/
+
+:: city_blockade_bypass [nobr] {"position":"450,250","size":"100,100"}
+<div class="scene-id">ACT I &#47;&#47; ALTERNATE ROUTE</div>
+<h1 class="scene-title">The Broken Roadblock </h1>
+<div class="scene-meta"><span>ACT I</span><span>Raccoon City North Overpass</span><span>CAM 04 &#47;&#47; OVERPASS</span><span class="env">ENV: OVERRUN</span></div>
+<<run setup.renderSceneArt("city_blockade_bypass", "CAM 04 // NORTH OVERPASS — BURNING ROADBLOCK")>>
+<<run setup.playSceneAudio("city_burning")>>
+<p>Steam pours from your cracked radiator as you reach Raccoon City’s burning barricade. You swerve around a fuel truck and slam into a concrete divider.</p>
+<p>Unarmed, you grab the cryo-case from the wreck and bolt into the highway tunnel.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Run into the dark tunnel" "tunnel_rv">><</link>><div class="sub">Keep moving toward the hospital.</div></div>
+</div>
+/% [[tunnel_rv]] %/
+
+:: farmhouse_arrival [nobr turning-point] {"position":"625,100","size":"100,100"}
+<div class="scene-id">TP-04 &#47;&#47; DECISION POINT 4</div>
+<h1 class="scene-title">The Fused Monster <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT I</span><span>Miller Homestead — Off Route 19</span><span>CAM 02 &#47;&#47; MILLER FARM</span><span class="env">ENV: HOSTILE</span></div>
+<<run setup.renderSceneArt("farmhouse_arrival", "CAM 02 // MILLER FARM — HOSTILE BIO-SIGNATURE")>>
+<<run setup.playSceneAudio("monster_siege")>>
+<p>Stray gunfire kills your radiator, forcing you into a nearby farmhouse. Inside, the road woman and her infected husband attack.</p>
+<div class="panic">When you shoot them, black tentacles erupt from their chests and stitch their bodies into a giant spider-like horror! Outside sits a pickup truck facing a locked iron gate.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Jump in the pickup and ram the gate (Canon)" "farm_gate_ram">><<set $ammo to 4>><<set $health to "BRUISED">><</link>><div class="sub">Floor it before it reaches the porch.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Check behind the truck’s sun visor first" "farm_gate_key">><<set $ammo to 4>><<set $hasVisorKey to true>><</link>><div class="sub">Search for the gate key.</div></div>
+</div>
+/% [[farm_gate_ram]] [[farm_gate_key]] %/
+
+:: farm_gate_ram [nobr] {"position":"800,100","size":"100,100"}
+<div class="scene-id">ACT I &#47;&#47; CONSEQUENCE</div>
+<h1 class="scene-title">Stuck on the Gate </h1>
+<div class="scene-meta"><span>ACT I</span><span>Miller Homestead Gate</span><span>CAM 03 &#47;&#47; FARM GATE</span><span class="env">ENV: PURSUED</span></div>
+<<run setup.renderSceneArt("farm_gate_ram", "CAM 03 // FARM GATE — VEHICLE IMMOBILIZED")>>
+<<run setup.playSceneAudio("farm_gate_crash")>>
+<p>The pickup slams into the iron gate and wedges tight, wheels spinning—shaking a brass key loose from the visor onto your lap.</p>
+<p>Behind you, the fused monster tears through the porch. You snatch the cryo-case and sprint for the city tunnel.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Sprint into the Raccoon City tunnel" "tunnel_rv">><</link>><div class="sub">Outrun the creature into the dark.</div></div>
+</div>
+/% [[tunnel_rv]] %/
+
+:: farm_gate_key [nobr] {"position":"800,250","size":"100,100"}
+<div class="scene-id">ACT I &#47;&#47; CONSEQUENCE</div>
+<h1 class="scene-title">Clean Getaway </h1>
+<div class="scene-meta"><span>ACT I</span><span>Highway 19 — City Approach</span><span>DASHCAM &#47;&#47; PICKUP</span><span class="env">ENV: EN ROUTE</span></div>
+<<run setup.renderSceneArt("farm_gate_key", "DASHCAM // HIGHWAY 19 — APPROACHING CITY WALL")>>
+<<run setup.playSceneAudio("pickup_getaway")>>
+<p>Your fingers find the cold key behind the visor. You unlock the gate seconds before the fused monster lunges and roar down Highway 19.</p>
+<p>At the jammed Raccoon City tunnel, you abandon the truck beside a wall of stalled cars.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Slip past the stalled cars into the tunnel" "tunnel_rv">><</link>><div class="sub">Stay sharp and keep moving.</div></div>
+</div>
+/% [[tunnel_rv]] %/
+
+:: tunnel_rv [nobr turning-point] {"position":"625,250","size":"100,100"}
+<div class="scene-id">TP-05 &#47;&#47; DECISION POINT 5 (POINT OF NO RETURN)</div>
+<h1 class="scene-title">The Girl in the RV <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT II</span><span>Raccoon City South Tunnel</span><span>CAM 07 &#47;&#47; SOUTH TUNNEL</span><span class="env">ENV: BIO-HAZARD</span></div>
+<<run setup.renderSceneArt("tunnel_rv", "CAM 07 // SOUTH TUNNEL — CAMPER RV BIO-SCAN")>>
+<<run setup.playSceneAudio("dark_tunnel")>>
+<p>A child’s sobs echo from a stalled camper inside the tunnel. Your flashlight finds a seven-year-old girl curled in its tiny bathroom.</p>
+<div class="panic">Your beam catches her bare foot under the door: swollen, gray, and split open with dark pulsing veins.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Kneel down to comfort and rescue her (Canon)" "tunnel_bitten">><<set $infection to 35>><<set $health to "BLEEDING">><<if $hasGun and $ammo gt 0>><<set $ammo to $ammo - 1>><</if>><</link>><div class="sub">You can’t leave a child behind.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Spot the mutated foot and back out quietly" "tunnel_clean">><<set $infection to 0>><</link>><div class="sub">Don’t let her touch you.</div></div>
+</div>
+/% [[tunnel_bitten]] [[tunnel_clean]] %/
+
+:: tunnel_bitten [nobr] {"position":"800,400","size":"100,100"}
+<div class="scene-id">ACT II &#47;&#47; INFECTED</div>
+<h1 class="scene-title">Poison in Your Veins </h1>
+<div class="scene-meta"><span>ACT II</span><span>Tunnel Exit — Downtown Raccoon City</span><span>VITAL &#47;&#47; EXPOSURE</span><span class="env">ENV: INFECTED</span></div>
+<<run setup.renderSceneArt("tunnel_bitten", "VITAL ALERT // T-VIRUS EXPOSURE DETECTED")>>
+<<run setup.playSceneAudio("infection_pulse")>>
+<div class="panic">The instant your hand touches her shoulder, her head snaps up—sinking her teeth deep into your left forearm!</div>
+<p>You wrench free, put her down, and stumble out of the RV. Fire races up your veins toward your shoulder.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Bind your bleeding arm and run downtown" "survivors_alley">><</link>><div class="sub">The hospital is less than two miles away.</div></div>
+</div>
+/% [[survivors_alley]] %/
+
+:: tunnel_clean [nobr] {"position":"800,550","size":"100,100"}
+<div class="scene-id">ACT II &#47;&#47; UNINFECTED</div>
+<h1 class="scene-title">Narrow Escape </h1>
+<div class="scene-meta"><span>ACT II</span><span>Tunnel Exit — Downtown Raccoon City</span><span>CAM 08 &#47;&#47; TUNNEL EXIT</span><span class="env">ENV: UNINFECTED</span></div>
+<<run setup.renderSceneArt("tunnel_clean", "CAM 08 // TUNNEL EXIT — DOWNTOWN SMOKE")>>
+<<run setup.playSceneAudio("tunnel_escape_clean")>>
+<p>You ease the camper door shut without a sound just as something shrieks and slams against the metal from inside.</p>
+<p>You step out into Raccoon City’s burning streets—shaken, but completely unbitten.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Push toward the hospital through downtown" "survivors_alley">><</link>><div class="sub">Stay out of sight and keep moving.</div></div>
+</div>
+/% [[survivors_alley]] %/
+
+:: survivors_alley [nobr turning-point] {"position":"975,100","size":"100,100"}
+<div class="scene-id">TP-06 &#47;&#47; DECISION POINT 6</div>
+<h1 class="scene-title">Maxine &amp; Paul <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT II</span><span>5th &amp; Warren Avenue</span><span>CAM 11 &#47;&#47; 5TH AVENUE</span><span class="env">ENV: AMBUSH</span></div>
+<<run setup.renderSceneArt("survivors_alley", "CAM 11 // 5TH & WARREN — ALLEY AMBUSH")>>
+<<run setup.playSceneAudio("alley_ambush")>>
+<p>Two armed locals, Maxine and Paul, pull you into their SUV—only to crash near an alley. Maxine vanishes into the dark; Paul runs after her.</p>
+<div class="panic">The fused monster drops from a fire escape, coiling tentacles around Paul’s legs! Beside you sits an open storm culvert leading straight toward the hospital hill.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Rush into the alley to pull Paul free (Canon)" "sewer_escape_delayed">><<if $infection gt 0>><<set $infection to Math.min(95, $infection + 30)>><</if>><<set $health to "BLEEDING">><<if $hasGun and $ammo gt 0>><<set $ammo to $ammo - 1>><</if>><</link>><div class="sub">Risk everything to save him.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Drop through the storm culvert shortcut" "sewer_escape_fast">><<set $tookShortcut to true>><<if $infection gt 0>><<set $infection to Math.min(95, $infection + 5)>><</if>><</link>><div class="sub">He’s already gone. Save the cargo.</div></div>
+</div>
+/% [[sewer_escape_delayed]] [[sewer_escape_fast]] %/
+
+:: sewer_escape_delayed [nobr] {"position":"1150,100","size":"100,100"}
+<div class="scene-id">ACT II &#47;&#47; SEWER DESCENT</div>
+<h1 class="scene-title">Below the Streets </h1>
+<div class="scene-meta"><span>ACT II</span><span>Raccoon Municipal Sewers</span><span>CAM 14 &#47;&#47; SEWER MAIN</span><span class="env">ENV: SUB-LEVEL</span></div>
+<<run setup.renderSceneArt("sewer_escape_delayed", "CAM 14 // MUNICIPAL SEWERS — SUB-LEVEL")>>
+<<run setup.playSceneAudio("sewer_drips")>>
+<p>You grab Paul’s wrists, but the monster drags him into the dark. You dive down an open drain into freezing sewer water.</p>
+<p>Fighting past a swarm of red-eyed rats, you lose precious minutes before climbing out near Raccoon General.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Climb out onto the hospital plaza" "rooftop_voicemail">><</link>><div class="sub">Catch your breath in the falling snow.</div></div>
+</div>
+/% [[rooftop_voicemail]] %/
+
+:: sewer_escape_fast [nobr] {"position":"1150,250","size":"100,100"}
+<div class="scene-id">ACT II &#47;&#47; RAPID TRANSIT</div>
+<h1 class="scene-title">The Shortcut </h1>
+<div class="scene-meta"><span>ACT II</span><span>Hospital Access Underpass</span><span>CAM 15 &#47;&#47; UNDERPASS</span><span class="env">ENV: SUB-LEVEL</span></div>
+<<run setup.renderSceneArt("sewer_escape_fast", "CAM 15 // UNDERPASS — RAPID TRANSIT")>>
+<<run setup.playSceneAudio("underpass_sprint")>>
+<p>You drop into the drainage culvert and sprint uphill beneath the burning streets, bypassing the worst of the horde.</p>
+<p>You emerge directly across from Raccoon City General’s main plaza.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Cross the plaza toward the main doors" "rooftop_voicemail">><</link>><div class="sub">The entrance is two hundred yards ahead.</div></div>
+</div>
+/% [[rooftop_voicemail]] %/
+
+:: rooftop_voicemail [nobr turning-point] {"position":"1325,100","size":"100,100"}
+<div class="scene-id">TP-07 &#47;&#47; DECISION POINT 7</div>
+<h1 class="scene-title">The Final Voicemail <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT II</span><span>Hospital Plaza — 2:18 AM</span><span>CAM 18 &#47;&#47; PLAZA NORTH</span><span class="env">ENV: CRITICAL</span></div>
+<<run setup.renderSceneArt("rooftop_voicemail", "CAM 18 // HOSPITAL PLAZA — 1 BAR SIGNAL")>>
+<<run setup.playSceneAudio("melancholy_wind")>>
+<p>Ash and snow drift over the plaza. Your phone buzzes—one bar of signal. Michelle’s photo lights the cracked screen.</p>
+<<if $infection gt 0>><div class="panic">Black veins crawl up your neck as your fingers twitch against the cryo-case handle.</div><<else>><div class="panic">Your hands are numb from the cold, the cryo-case strapped tight to your chest.</div><</if>>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Stop to record an honest message to Michelle (Canon)" "hospital_lobby">><<set $recordedMemo to true>><<if $infection gt 0>><<set $infection to Math.min(98, $infection + 15)>><</if>><</link>><div class="sub">Tell her the truth while you still can.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Pocket the phone and sprint for the doors" "hospital_lobby">><<if $infection gt 0>><<set $infection to Math.min(98, $infection + 5)>><</if>><</link>><div class="sub">Every second counts.</div></div>
+</div>
+/% [[hospital_lobby]] %/
+
+:: hospital_lobby [nobr turning-point] {"position":"1500,100","size":"100,100"}
+<div class="scene-id">TP-08 &#47;&#47; DECISION POINT 8</div>
+<h1 class="scene-title">Voice on the Intercom <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT III</span><span>Raccoon General — 1st Floor Lobby</span><span>CAM 21 &#47;&#47; MAIN LOBBY</span><span class="env">ENV: LOCKDOWN</span></div>
+<<run setup.renderSceneArt("hospital_lobby", "CAM 21 // MAIN LOBBY — LOCKDOWN & INTERCOM")>>
+<<run setup.playSceneAudio("hospital_lockdown")>>
+<p>You wedge a steel bench through the shattered lobby doors as red emergency strobes sweep the floor.</p>
+<div class="radio">INTERCOM: “Courier! Hold that silver case up to the camera! ...Thank God—I’m Dr. Carl Vance on 28. That vial finishes the t-Virus cure. Get it up here now!”</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Take the Express Service Elevator (Canon)" "elevator_ambush">><<if $infection gt 0>><<set $infection to Math.min(99, $infection + 10)>><</if>><<if $hasGun and $ammo gt 1>><<set $ammo to 1>><</if>><</link>><div class="sub">Fastest route up. Backup power only.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Climb the 28-Flight Emergency Stairs" "stairs_ambush">><<if $infection gt 0>><<set $infection to Math.min(100, $infection + 25)>><</if>><<set $health to "CRITICAL">><<if $hasGun and $ammo gt 1>><<set $ammo to 1>><</if>><</link>><div class="sub">Avoid enclosed shafts. Extreme physical strain.</div></div>
+</div>
+/% [[elevator_ambush]] [[stairs_ambush]] %/
+
+:: elevator_ambush [nobr] {"position":"1675,100","size":"100,100"}
+<div class="scene-id">ACT III &#47;&#47; SHAFT TRAP</div>
+<h1 class="scene-title">Acid &amp; Iron </h1>
+<div class="scene-meta"><span>ACT III</span><span>Elevator Shaft — Floor 19</span><span>CAM 24 &#47;&#47; LIFT SHAFT</span><span class="env">ENV: ACID HAZARD</span></div>
+<<run setup.renderSceneArt("elevator_ambush", "CAM 24 // LIFT SHAFT — FLOOR 19 ACID HAZARD")>>
+<<run setup.playSceneAudio("elevator_acid")>>
+<p>On Floor 19, the lift screeches to a halt. A bloated mutant drops through the hatch, spraying acid across the floor while the fused monster claws up from below.</p>
+<p>You kick the mutant onto its claws and pry open the 20th-floor doors.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Cut through the 20th-floor Maternity Ward" "check_pre_skybridge">><</link>><div class="sub">Eight floors left to Dr. Vance’s lab.</div></div>
+</div>
+/% [[check_pre_skybridge]] %/
+
+:: stairs_ambush [nobr] {"position":"1675,250","size":"100,100"}
+<div class="scene-id">ACT III &#47;&#47; EXHAUSTION</div>
+<h1 class="scene-title">Twenty-Eight Flights </h1>
+<div class="scene-meta"><span>ACT III</span><span>East Stairwell — Floor 20</span><span>CAM 25 &#47;&#47; STAIRWELL B</span><span class="env">ENV: EXHAUSTED</span></div>
+<<run setup.renderSceneArt("stairs_ambush", "CAM 25 // STAIRWELL B — ASCENT TO FLOOR 20")>>
+<<run setup.playSceneAudio("stairs_heartbeat")>>
+<p>Your lungs burn on the climb. At the 18th landing, a skinless, exposed-brain creature leaps from the railing and slashes your shoulder before you smash it back with the cryo-case.</p>
+<p>Dizzy from blood loss, you stagger through the 20th-floor fire door.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Push through the 20th-floor Maternity Ward" "check_pre_skybridge">><</link>><div class="sub">Keep gripping the silver cryo-case.</div></div>
+</div>
+/% [[check_pre_skybridge]] %/
+
+:: check_pre_skybridge [nobr] {"position":"1850,100","size":"100,100"}
+<div class="scene-id">ACT III &#47;&#47; VITALS CHECK</div>
+<h1 class="scene-title">The Maternity Ward </h1>
+<div class="scene-meta"><span>ACT III</span><span>Floor 20 — Neonatal Wing</span><span>CAM 26 &#47;&#47; WARD 20</span><span class="env">ENV: SWARM</span></div>
+<<run setup.renderSceneArt("check_pre_skybridge", "CAM 26 // WARD 20 — MATERNITY WING")>>
+<<run setup.playSceneAudio("maternity_swarm")>>
+<p>You burst through the wrecked maternity ward—shattered incubators and pulsing blood sacs line the hall—and slam the glass skybridge doors shut.</p>
+<<if $infection gte 100>><div class="panic">Your vision shatters into blinding red static. Your knees buckle on the glass floor as your spine twists violently...</div><<else>><div class="panic">Dozens of infected pound the ward doors behind you while the fused monster climbs the skybridge girders ahead!</div><</if>>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<if $infection gte 100>><<link "Continue..." "ending_turned_corridor">><</link>><<elseif $hasGun and $ammo gt 0>><<link "Continue..." "skybridge_climax">><</link>><<else>><<link "Continue..." "skybridge_unarmed_dash">><</link>><</if>><div class="sub">Face what awaits on the skybridge.</div></div>
+</div>
+/% [[ending_turned_corridor]] [[skybridge_climax]] [[skybridge_unarmed_dash]] %/
+
+:: skybridge_climax [nobr turning-point] {"position":"2025,100","size":"100,100"}
+<div class="scene-id">TP-09 &#47;&#47; DECISION POINT 9</div>
+<h1 class="scene-title">The Last Bullet <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT III</span><span>24th-Floor Glass Skybridge</span><span>CAM 27 &#47;&#47; SKYBRIDGE</span><span class="env">ENV: STRUCTURAL FAIL</span></div>
+<<run setup.renderSceneArt("skybridge_climax", "CAM 27 // 24F SKYBRIDGE — ONE ROUND LEFT")>>
+<<run setup.playSceneAudio("climax_alarm")>>
+<p>Glass spiderwebs beneath your boots. Behind you, a steel gurney jams the ward doors against a crushing horde.</p>
+<div class="panic">Ahead, the fused monster hauls itself over the railing, blocking the North Tower. You raise Wilson’s 9mm—ONE bullet left.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Shoot the door barricade behind you (Canon)" "skybridge_survived">><<set $ammo to 0>><<if $infection gt 0>><<set $infection to Math.min(99, $infection + 4)>><</if>><</link>><div class="sub">Unleash the horde to overload the glass bridge.</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "Fire your last round at the monster’s head" "ending_skybridge_death">><<set $ammo to 0>><</link>><div class="sub">Try to drop it before it lunges.</div></div>
+</div>
+/% [[skybridge_survived]] [[ending_skybridge_death]] %/
+
+:: skybridge_unarmed_dash [nobr turning-point] {"position":"2025,250","size":"100,100"}
+<div class="scene-id">TP-09 &#47;&#47; UNARMED SURVIVAL</div>
+<h1 class="scene-title">Collapse of the Skybridge <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT III</span><span>24th-Floor Glass Skybridge</span><span>CAM 27 &#47;&#47; SKYBRIDGE</span><span class="env">ENV: COLLAPSE</span></div>
+<<run setup.renderSceneArt("skybridge_unarmed_dash", "CAM 27 // SKYBRIDGE — STRUCTURAL COLLAPSE")>>
+<<run setup.playSceneAudio("skybridge_shatter")>>
+<p>Unarmed, you sprint. The horde shatters through the ward doors behind you—and their combined weight snaps the glass skybridge!</p>
+<p>You hurl the cryo-case forward and haul yourself onto the North Tower ledge as the bridge plunges twenty-four stories.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Climb the last four floors to the 28F Lab" "lab_climax">><</link>><div class="sub">Dr. Vance is waiting behind the airlock.</div></div>
+</div>
+/% [[lab_climax]] %/
+
+:: ending_skybridge_death [nobr ending] {"position":"2200,100","size":"100,100"}
+<div class="scene-id">ENDING 02 &#47;&#47; FATALITY</div>
+<h1 class="scene-title">Dead on the Skybridge <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>24th-Floor Glass Skybridge</span><span>CAM 27 &#47;&#47; SIGNAL LOST</span><span class="env">ENV: KIA</span></div>
+<<run setup.unlockEnding("ending_skybridge_death")>>
+<<run setup.renderSceneArt("ending_skybridge_death", "CAM 27 // SIGNAL LOST — SKYBRIDGE FATALITY")>>
+<<run setup.playSceneAudio("skybridge_fall")>>
+<p>Your final shot sparks harmlessly off the monster’s bone-plated skull. Click.</p>
+<div class="panic">Four massive arms drag you through the shattering glass—your last sight the silver cryo-case sliding untouched across the North Tower floor.</div>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↺ Rewind to Skybridge Decision" "skybridge_climax">><<set $ammo to 1>><</link>><div class="sub">Use your last bullet differently</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "↻ Restart Story">><<run Engine.restart()>><</link>><div class="sub">Start a new game</div></div>
+</div>
+
+:: ending_turned_corridor [nobr ending] {"position":"2025,400","size":"100,100"}
+<div class="scene-id">ENDING 03 &#47;&#47; INFECTION 100%</div>
+<h1 class="scene-title">Lost in the Wards <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>Floor 20 — Neonatal Wing</span><span>VITAL &#47;&#47; 100% SATURATION</span><span class="env">ENV: MUTATED</span></div>
+<<run setup.unlockEnding("ending_turned_corridor")>>
+<<run setup.renderSceneArt("ending_turned_corridor", "VITAL 100% // FLOOR 20 CORRIDOR FAILURE")>>
+<<run setup.playSceneAudio("turned_flatline")>>
+<div class="panic">100% VIRUS LOAD. Every delay in the city and the brutal stairwell climb stole your last minutes of humanity.</div>
+<p>Black ribs split your coat as you roar down the empty ward—four floors short of the cure.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↺ Rewind to Lobby Decision" "hospital_lobby">><<set $infection to 80>><</link>><div class="sub">Take the elevator to save critical minutes</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "↻ Restart Story">><<run Engine.restart()>><</link>><div class="sub">Start a new game</div></div>
+</div>
+
+:: skybridge_survived [nobr] {"position":"2200,250","size":"100,100"}
+<div class="scene-id">ACT III &#47;&#47; FINAL ASCENT</div>
+<h1 class="scene-title">Into the North Tower </h1>
+<div class="scene-meta"><span>ACT III</span><span>North Research Tower — Floor 28 Airlock</span><span>CAM 28 &#47;&#47; AIRLOCK</span><span class="env">ENV: STERILE ZONE</span></div>
+<<run setup.renderSceneArt("skybridge_survived", "CAM 28 // FLOOR 28 AIRLOCK — NORTH TOWER")>>
+<<run setup.playSceneAudio("airlock_relief")>>
+<p>BANG! Your last bullet shatters the gurney lock. The horde floods the bridge and collapses the glass, carrying the fused monster into the abyss.</p>
+<p>You climb the final four flights to the 28th-floor airlock.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "Step up to the 28F Lab Airlock" "lab_climax">><</link>><div class="sub">Dr. Carl Vance waves through the thick glass.</div></div>
+</div>
+/% [[lab_climax]] %/
+
+:: lab_climax [nobr turning-point] {"position":"2200,400","size":"100,100"}
+<div class="scene-id">TP-10 &#47;&#47; DECISION POINT 10 (CLIMAX)</div>
+<h1 class="scene-title">Making the Cure <span class="badge">Turning Point</span></h1>
+<div class="scene-meta"><span>ACT III &#47;&#47; CLIMAX</span><span>Umbrella Bio-Synthesis Lab — 28F</span><span>CAM 29 &#47;&#47; SYNTHESIS LAB</span><span class="env">ENV: FINAL COUNTDOWN</span></div>
+<<run setup.renderSceneArt("lab_climax", "CAM 29 // 28F SYNTHESIS LAB — 90s CURE BREW")>>
+<<run setup.playSceneAudio("lab_countdown")>>
+<p>Army helicopter searchlights sweep past the lab windows as Dr. Vance unlocks the airlock.</p>
+<div class="radio">DR. VANCE: “Bring that case to the synthesizer! Ninety seconds to brew the cure before the military levels the city!”</div>
+<<if $infection gt 0>><div class="panic">VITAL WARNING: Infection at <<print $infection>>%. Black tendrils swell beneath your coat sleeve. Walk inside and risk turning—or lock yourself outside.</div><<else>><div class="panic">VITAL SCAN: 0% INFECTION. Exhausted and freezing, your blood is completely clean.</div><</if>>
+<div class="choices">
+<<if $infection gt 0>><div class="choice"><span class="num">[01]</span> <<link "Hide your mutating arm and walk inside (Canon)" "ending_tragic_monster">><</link>><div class="sub">Pray they synthesize the cure in time for you.</div></div><</if>>
+<<if $infection gt 0>><div class="choice"><span class="num">[02]</span> <<link "Show your bite and lock yourself outside (Alt A)" "ending_selfless_sacrifice">><</link>><div class="sub">Pass the case through the transfer drawer.</div></div><</if>>
+<<if $infection is 0>><div class="choice"><span class="num">[03]</span> <<link "Deliver the case clean and head to the helipad (Alt B)" "ending_true_survivor">><</link>><div class="sub">Board the Army rescue chopper.</div></div><</if>>
+</div>
+/% [[ending_tragic_monster]] [[ending_selfless_sacrifice]] [[ending_true_survivor]] %/
+
+:: ending_tragic_monster [nobr ending] {"position":"2375,100","size":"100,100"}
+<div class="scene-id">ENDING 04 &#47;&#47; CANON FILM ENDING</div>
+<h1 class="scene-title">Tragic Monster <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>28th-Floor Lab — 03:04 AM</span><span>CAM 29 &#47;&#47; CONTAINMENT BREACH</span><span class="env">ENV: TRAGEDY</span></div>
+<<run setup.unlockEnding("ending_tragic_monster")>>
+<<run setup.renderSceneArt("ending_tragic_monster", "CAM 29 // CONTAINMENT BREACH — SHATTERED LAB")>>
+<<run setup.playSceneAudio("tragic_outro")>>
+<p>At forty seconds, your coat sleeve rips open. Blade-like tendrils erupt from your shoulders—still Bryan inside, screaming for the syringe as the synthesizer chimes green.</p>
+<p>A lashing limb hurls the scientist and the cure out the window. Beyond the shattered glass, the monster that was Bryan roars into the snow.</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↺ Rewind to Lab Airlock" "lab_climax">><</link>><div class="sub">Lock yourself outside the glass instead</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "↻ Restart Story">><<run Engine.restart()>><</link>><div class="sub">Play again to find True Survivor</div></div>
+</div>
+
+:: ending_selfless_sacrifice [nobr ending] {"position":"2375,250","size":"100,100"}
+<div class="scene-id">ENDING 05 &#47;&#47; ALTERNATE ENDING A</div>
+<h1 class="scene-title">The Selfless Sacrifice <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>28th-Floor Decontamination Airlock</span><span>CAM 28 &#47;&#47; AIRLOCK SEALED</span><span class="env">ENV: CURE SAVED</span></div>
+<<run setup.unlockEnding("ending_selfless_sacrifice")>>
+<<run setup.renderSceneArt("ending_selfless_sacrifice", "CAM 28 // AIRLOCK SEALED — CURE PRESERVED")>>
+<<run setup.playSceneAudio("sacrifice_elegy")>>
+<p>You pull back your sleeve at the inner door and slide the case through the transfer drawer. Vance seals the bulletproof glass and brews the green cure untouched.</p>
+<<if $recordedMemo>><p>As soldiers airlift Vance and the cure to safety, you slump against the glass—at peace knowing Michelle heard your voice.</p><<else>><p>As soldiers airlift Vance and the cure to safety, you close your eyes against the glass. Raccoon City still has a chance.</p><</if>>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↺ Rewind to Lab Airlock" "lab_climax">><</link>><div class="sub">See the Canon Film Ending</div></div>
+<div class="choice"><span class="num">[02]</span> <<link "↻ Restart Story">><<run Engine.restart()>><</link>><div class="sub">Start a new game</div></div>
+</div>
+
+:: ending_true_survivor [nobr ending] {"position":"2375,400","size":"100,100"}
+<div class="scene-id">ENDING 06 &#47;&#47; ALTERNATE ENDING B</div>
+<h1 class="scene-title">True Survivor <span class="badge end">Story Ending</span></h1>
+<div class="scene-meta"><span>EPILOGUE</span><span>Army Rescue Helicopter — Dawn</span><span>CAM &#47;&#47; EVAC CHOPPER 01</span><span class="env">ENV: SURVIVED</span></div>
+<<run setup.unlockEnding("ending_true_survivor")>>
+<<run setup.renderSceneArt("ending_true_survivor", "EVAC CHOPPER 01 // DAWN OVER SNOWY PEAKS")>>
+<<run setup.playSceneAudio("dawn_evac")>>
+<p>Vance scans your blood in disbelief—zero infection—and starts synthesizing the cure while medics escort you to the rooftop helipad.</p>
+<p>As dawn breaks over the peaks, you call Michelle from the chopper. “I’m coming home,” you tell her. “And I’m ready to be a dad.”</p>
+<div class="choices">
+<div class="choice"><span class="num">[01]</span> <<link "↻ Play Again to Explore Other Paths">><<run Engine.restart()>><</link>><div class="sub">Track all 6 endings in the archive</div></div>
+</div>
+
+:: StoryInit {"position":"100,1000","size":"100,100"}
+<<set $infection to 0>>
+<<set $health to "HEALTHY">>
+<<set $hasGun to false>>
+<<set $ammo to 0>>
+<<set $hasCase to true>>
+<<set $hasVisorKey to false>>
+<<set $tookShortcut to false>>
+<<set $recordedMemo to false>>
+<<set $audioMuted to false>>
+
+:: StoryCaption [nobr] {"position":"275,1000","size":"100,100"}
+<div class="hud">
+<div class="hud-brand">RESIDENT EVIL &#47;&#47; COURIER</div>
+<div class="hud-box"><div class="hud-label">T-VIRUS LOAD</div>
+<<if $infection is 0>><div class="hud-val clean">0% [CLEAN]</div>
+<<elseif $infection lt 50>><div class="hud-val exposed">$infection% [EXPOSED]</div>
+<<elseif $infection lt 85>><div class="hud-val mutating">$infection% [MUTATING]</div>
+<<else>><div class="hud-val critical">$infection% [CRITICAL]</div><</if>>
+<div class="hud-bar"><<print "█".repeat(Math.round($infection / 10)) + "░".repeat(10 - Math.round($infection / 10))>></div></div>
+<div class="hud-box"><div class="hud-label">CONDITION</div><<if $health is "HEALTHY">><div class="hud-val cond-HEALTHY">$health</div><<elseif $health is "BRUISED">><div class="hud-val cond-BRUISED">$health</div><<elseif $health is "BLEEDING">><div class="hud-val cond-BLEEDING">$health</div><<else>><div class="hud-val cond-CRITICAL">$health</div><</if>></div>
+<div class="hud-box"><div class="hud-label">FIREARM / AMMO</div>
+<<if not $hasGun>><div class="hud-val dim">UNARMED (0 RDS)</div><<else>><div class="hud-val">9MM PISTOL ($ammo RDS)</div><</if>></div>
+<div class="hud-box"><div class="hud-label">CARGO &amp; GEAR</div>
+<div class="hud-val gear"><<if $hasCase>>Cryo-Case<</if>><<if $hasVisorKey>> • Gate Key<</if>><<if $tookShortcut>> • Culvert Route<</if>><<if $recordedMemo>> • Voice Memo<</if>></div></div>
+<div class="hud-box audio-box">
+  <div class="hud-label">DYNAMIC HORROR SCORE</div>
+  <div class="hud-val dim" id="hud-track-name">STANDBY</div>
+  <a href="javascript:void(0)" id="hud-mute-btn" onclick="setup.toggleMuteFromHud()"><<if $audioMuted>>🔇 UNMUTE AUDIO<<else>>🔊 MUTE AUDIO<</if>></a>
+</div>
+<div class="hud-box"><<link "Endings Archive">><<run setup.openEndings()>><</link>> <span class="hud-val dim"><<print setup.endingsUnlocked().length>>/6</span></div>
+</div>
+
+:: PassageReady [nobr] {"position":"450,1000","size":"100,100"}
+<<removeclass "body" "inf-low inf-mid inf-high">>
+<<if $infection gte 85>><<addclass "body" "inf-high">><<elseif $infection gte 50>><<addclass "body" "inf-mid">><<elseif $infection gt 0>><<addclass "body" "inf-low">><</if>>
+
+:: EndingsArchive [nobr] {"position":"625,1000","size":"100,100"}
+<div class="archive"><p class="dim">All 6 canonical and alternate fates of Bryan Hodukavich.</p>
+<<for _e range setup.ENDINGS>><<if setup.endingsUnlocked().includes(_e.id)>><div class="end-card unlocked"><div class="end-code"><<print _e.code>></div><div class="end-title"><<print _e.title>></div><div class="end-desc"><<print _e.desc>></div></div><<else>><div class="end-card locked"><div class="end-code"><<print _e.code>></div><div class="end-title">??? LOCKED ???</div></div><</if>><</for>>
+<<link "Clear unlocked archive data">><<run setup.clearEndings()>><<run Dialog.close()>><</link>></div>
+
+:: Story Stylesheet [stylesheet] {"position":"800,1000","size":"100,100"}
+/* ===== Resident Evil: Courier V4 - Textured Environments, Motion & Horror UI ===== */
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&display=swap");
+
+:root {
+  --crimson: #b91c1c;
+  --teal: #0d9488;
+  --amber: #d97706;
+  --cure: #10b981;
+}
+
+body {
+  background: #07080a;
+  color: #d4d4d8;
+  font-family: 'Crimson Pro', Georgia, serif;
+}
+
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background:
+    radial-gradient(circle at center, transparent 52%, rgba(0,0,0,.78) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.15) 0, rgba(0,0,0,.15) 1px, transparent 1px, transparent 3px);
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  opacity: 0;
+  transition: opacity .8s;
+  box-shadow: inset 0 0 95px rgba(185,28,28,.78), inset 0 0 190px rgba(127,29,29,.65);
+}
+
+body.inf-low::before { opacity: .25; }
+body.inf-mid::before { opacity: .55; animation: pulseVein 1.4s infinite ease-in-out; }
+body.inf-high::before { opacity: .88; animation: pulseVein 1.3s infinite ease-in-out; }
+
+@keyframes pulseVein {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .88; }
+}
+
+body.inf-high .scene-title { animation: glitch 2.4s infinite; }
+
+@keyframes glitch {
+  0%, 92%, 100% { transform: translate(0); text-shadow: none; }
+  93% { transform: translate(-2px, 1px); text-shadow: 2px 0 #ef4444, -2px 0 #0d9488; }
+  95% { transform: translate(2px, -1px); text-shadow: -2px 0 #ef4444, 2px 0 #0d9488; }
+}
+
+#ui-bar { background: #0b0d11; border-right: 1px solid #27272a; }
+#ui-bar-body { padding: 0 .8em; }
+#ui-bar-history button, #ui-bar-tray button { color: #a1a1aa; }
+#story { background: transparent; }
+#passages { max-width: 44em; font-size: 1.18em; line-height: 1.58; color: #e4e4e7; }
+
+.passage {
+  background: rgba(14,16,20,.95);
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.5em 1.7em;
+  box-shadow: 0 0 55px rgba(0,0,0,.88);
+}
+
+a, .macro-link { color: #fca5a5; }
+a:hover, .macro-link:hover { color: #ef4444; }
+
+.scene-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62em;
+  letter-spacing: .15em;
+  color: #ef4444;
+  text-transform: uppercase;
+}
+
+h1.scene-title {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 1.85em;
+  margin: .15em 0 .3em;
+  color: #f4f4f5;
+  border: 0;
+}
+
+.badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .32em;
+  vertical-align: middle;
+  padding: .3em .8em;
+  border-radius: 4px;
+  background: #450a0a;
+  border: 1px solid #b91c1c99;
+  color: #fca5a5;
+  letter-spacing: .1em;
+  margin-left: .8em;
+}
+
+.badge.end { background: #1c1917; border-color: #78716c; color: #d6d3d1; }
+
+.scene-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58em;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  border-bottom: 1px solid #27272acc;
+  padding-bottom: .9em;
+  margin-bottom: 1.1em;
+}
+
+.scene-meta span {
+  background: #000a;
+  border: 1px solid #27272a;
+  padding: .2em .6em;
+  border-radius: 3px;
+}
+
+.scene-meta .env { color: #2dd4bf; }
+
+/* Animated SVG Stage */
+.scene-art-wrap {
+  position: relative;
+  margin: 0 0 1.15em;
+  border: 1px solid #3f454d;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #050607;
+  box-shadow: 0 12px 34px rgba(0,0,0,.65), inset 0 0 34px rgba(0,0,0,.95);
+}
+
+.scene-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #050607;
+}
+
+.scene-art-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2,5,9,.04) 40%, rgba(2,5,9,.56) 100%);
+  box-shadow: inset 0 0 46px rgba(0,0,0,.78);
+}
+
+.scene-art-caption {
+  position: relative;
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58em;
+  letter-spacing: .08em;
+  color: #c1c5cb;
+  background: linear-gradient(90deg, #090b0f, #15191f);
+  border-top: 1px solid #3f454d;
+  padding: .5em .85em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.scene-art-caption span:last-child { color: #ef4444; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .scene-art-svg { aspect-ratio: 16 / 10; }
+  .scene-art-caption { font-size: .52em; }
+}
+
+/* V5: oppressive cinematic horror treatment */
+.scene-art-wrap {
+  border: 1px solid #5b2529;
+  box-shadow: 0 16px 48px rgba(0,0,0,.9), 0 0 26px rgba(120,12,20,.16), inset 0 0 50px #000;
+}
+.scene-art-svg { filter: contrast(1.18) saturate(.78) brightness(.78); }
+.scene-art-wrap::before {
+  content:""; position:absolute; z-index:1; inset:0; pointer-events:none;
+  background:
+    linear-gradient(112deg, transparent 0 38%, rgba(130,8,18,.13) 49%, transparent 61%),
+    radial-gradient(ellipse at 50% 115%, rgba(0,0,0,.9), transparent 62%),
+    repeating-linear-gradient(177deg, transparent 0 17px, rgba(220,225,230,.025) 18px, transparent 19px 37px);
+  mix-blend-mode:screen; opacity:.85;
+}
+.scene-art-wrap::after {
+  background: radial-gradient(ellipse at center, transparent 28%, rgba(0,0,0,.38) 74%, rgba(0,0,0,.9) 115%),
+    linear-gradient(180deg, rgba(80,0,8,.08), transparent 42%, rgba(0,0,0,.72));
+  box-shadow: inset 0 0 70px rgba(0,0,0,.95);
+}
+.scene-art-caption { border-top-color:#6b252b; color:#d6c5c5; background:linear-gradient(90deg,#090608,#211014 70%,#090608); }
+.scene-art-caption span:last-child { color:#ff3948; text-shadow:0 0 9px #f00; }
+.passage { background:linear-gradient(145deg,rgba(18,15,18,.97),rgba(7,9,12,.98)); border-color:#392328; }
+.choice { background:linear-gradient(110deg,#171318,#0d1015); border-color:#38252a; border-left-color:#51242a; }
+.choice:hover { border-left-color:#ff293b; box-shadow:0 0 18px rgba(180,0,20,.2); }
+.panic { background:linear-gradient(90deg,rgba(120,0,12,.28),rgba(13,10,13,.8)); box-shadow:inset 0 0 24px rgba(120,0,12,.1); }
+@keyframes threatFlicker { 0%,100%{opacity:.10} 8%{opacity:.28} 10%{opacity:.08} 47%{opacity:.16} 49%{opacity:.32} 51%{opacity:.09} }
+@keyframes fogCreep { 0%{transform:translateX(-24px);opacity:.08} 50%{opacity:.2} 100%{transform:translateX(22px);opacity:.08} }
+@keyframes scanJitter { 0%,96%,100%{transform:translate(0)} 97%{transform:translate(1px,-1px)} 98%{transform:translate(-1px,1px)} }
+.scene-art-svg .horror-fog { animation:fogCreep 9s ease-in-out infinite alternate; }
+.scene-art-svg .horror-flash { animation:threatFlicker 5.4s steps(1,end) infinite; }
+.scene-art-svg .horror-jitter { animation:scanJitter 7s infinite; }
+@media (prefers-reduced-motion: reduce) { .scene-art-svg *, .scene-art-wrap * { animation:none!important; } }
+
+/* SVG Keyframe Animations */
+@keyframes courierBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes courierRun {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(3px, -3.5px) rotate(2.5deg); }
+  50% { transform: translate(6px, 0) rotate(0deg); }
+  75% { transform: translate(3px, -3.5px) rotate(-2.5deg); }
+}
+
+@keyframes legSwingA {
+  0%, 100% { transform: rotate(-26deg); }
+  50% { transform: rotate(28deg); }
+}
+
+@keyframes legSwingB {
+  0%, 100% { transform: rotate(28deg); }
+  50% { transform: rotate(-26deg); }
+}
+
+@keyframes caseGlow {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes muzzleFlash {
+  0%, 74%, 100% { opacity: 0; transform: scale(.55); }
+  78% { opacity: 1; transform: scale(1.22); }
+  85% { opacity: .25; transform: scale(.85); }
+}
+
+@keyframes monsterLoom {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4px, -3px) scale(1.04); }
+}
+
+@keyframes tentacleWave {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes strobeRed {
+  0%, 49% { opacity: .42; }
+  50%, 100% { opacity: .04; }
+}
+
+@keyframes strobeBlue {
+  0%, 49% { opacity: .04; }
+  50%, 100% { opacity: .42; }
+}
+
+@keyframes snowDrift {
+  0% { transform: translate(0, -14px); opacity: 0; }
+  20% { opacity: .8; }
+  100% { transform: translate(-28px, 180px); opacity: 0; }
+}
+
+@keyframes emberRise {
+  0% { transform: translate(0, 0) scale(1); opacity: .85; }
+  100% { transform: translate(18px, -75px) scale(.4); opacity: 0; }
+}
+
+@keyframes antidoteFall {
+  0% { transform: translate(0, -25px) rotate(15deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(-14px, 145px) rotate(135deg); opacity: 0; }
+}
+
+@keyframes rotorSpin {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(.1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes recBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: .15; }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) skewX(0deg); }
+  50% { transform: scaleY(1.15) skewX(-4deg); }
+}
+
+.anim-breathe { animation: courierBreathe 2.3s ease-in-out infinite; }
+.anim-run { animation: courierRun .58s ease-in-out infinite; }
+.anim-leg-a { transform-origin: 0 0; animation: legSwingA .58s ease-in-out infinite; }
+.anim-leg-b { transform-origin: 0 0; animation: legSwingB .58s ease-in-out infinite; }
+.anim-case { animation: caseGlow 1.8s ease-in-out infinite; }
+.anim-muzzle { transform-box: fill-box; transform-origin: left center; animation: muzzleFlash 1.5s infinite; }
+.anim-monster { transform-box: fill-box; transform-origin: bottom center; animation: monsterLoom 2.1s ease-in-out infinite; }
+.anim-tentacle { transform-box: fill-box; transform-origin: top center; animation: tentacleWave 1.7s ease-in-out infinite; }
+.anim-strobe-r { animation: strobeRed .85s infinite; }
+.anim-strobe-b { animation: strobeBlue .85s infinite; }
+.anim-snow-1 { animation: snowDrift 3.5s linear infinite; }
+.anim-snow-2 { animation: snowDrift 4.3s linear 1.3s infinite; }
+.anim-ember { animation: emberRise 2.4s ease-out infinite; }
+.anim-antidote-fall { transform-box: fill-box; transform-origin: center; animation: antidoteFall 2.6s cubic-bezier(.35, .05, .8, .5) infinite; }
+.anim-rotor { transform-box: fill-box; transform-origin: center; animation: rotorSpin .16s linear infinite; }
+.anim-rec { animation: recBlink 1.1s infinite; }
+.anim-flame { transform-box: fill-box; transform-origin: bottom center; animation: flameFlicker .65s ease-in-out infinite; }
+
+.radio {
+  border-left: 3px solid var(--teal);
+  background: linear-gradient(90deg, rgba(13,148,136,.15), rgba(14,16,20,.65));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78em;
+  color: #99f6e4;
+  padding: .8em 1em;
+  margin: .85em 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.panic {
+  border-left: 3px solid var(--crimson);
+  background: linear-gradient(90deg, rgba(185,28,28,.16), rgba(14,16,20,.65));
+  font-style: italic;
+  color: #fecaca;
+  padding: .8em 1em;
+  margin: .85em 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.choices { margin-top: 1.4em; padding-top: 1.1em; border-top: 1px solid #27272acc; }
+
+.choice {
+  background: #13161c;
+  border: 1px solid #27272a;
+  border-left: 3px solid #27272a;
+  border-radius: 8px;
+  padding: .72em .95em;
+  margin: .6em 0;
+  transition: all .2s;
+}
+
+.choice:hover {
+  border-left-color: #ef4444;
+  background: linear-gradient(90deg, rgba(185,28,28,.17), #13161ce6);
+  transform: translateX(4px);
+}
+
+.choice .num { font-family: 'JetBrains Mono', monospace; color: #ef4444; font-size: .7em; }
+.choice a { font-family: system-ui, sans-serif; font-weight: 600; font-size: .9em; color: #f4f4f5; }
+.choice .sub { font-family: 'JetBrains Mono', monospace; font-size: .62em; color: #a1a1aa; margin: .32em 0 0 2.4em; }
+
+.hud-brand { font-family: 'Oswald', sans-serif; letter-spacing: .1em; color: #f4f4f5; margin: .6em 0; }
+.hud-box {
+  background: #050607;
+  border: 1px solid #27272a;
+  border-radius: 5px;
+  padding: .45em .7em;
+  margin: .5em 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8em;
+}
+.hud-label { font-size: .75em; color: #a1a1aa; letter-spacing: .1em; }
+.hud-val { font-weight: 700; margin-top: .15em; color: #e4e4e7; }
+.hud-val.clean { color: #2dd4bf; }
+.hud-val.exposed { color: #fbbf24; }
+.hud-val.mutating { color: #ef4444; }
+.hud-val.critical { color: #f87171; animation: pulseVein 1s infinite; }
+.hud-val.dim { color: #71717a; }
+.hud-val.gear { color: #fcd34d; }
+.hud-val.cond-HEALTHY { color: #34d399; }
+.hud-val.cond-BRUISED { color: #fcd34d; }
+.hud-val.cond-BLEEDING { color: #f97316; }
+.hud-val.cond-CRITICAL { color: #ef4444; animation: pulseVein 1s infinite; }
+.hud-bar { color: #ef4444; letter-spacing: .05em; margin-top: .2em; }
+.audio-box a { display: inline-block; margin-top: .35em; font-size: .85em; text-decoration: none; }
+
+.end-card { border: 1px solid #27272a; border-radius: 8px; padding: .7em 1em; margin: .6em 0; background: #13161c; }
+.end-card.locked { opacity: .45; }
+.end-code { font-family: 'JetBrains Mono', monospace; font-size: .7em; color: #ef4444; }
+.end-title { font-family: 'Oswald', sans-serif; font-size: 1.2em; color: #f4f4f5; }
+.end-desc { font-size: .9em; color: #a1a1aa; }
+#ui-dialog-body .dim { color: #71717a; }
+
+
+/* ===== CINEMATIC SURVIVAL-HORROR ART DIRECTION ===== */
+:root {
+  --crimson: #8f2529;
+  --teal: #667b78;
+  --amber: #9b7650;
+  --cure: #8ba69b;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(53,61,60,.16), transparent 52%),
+    linear-gradient(180deg, #090b0c 0%, #050607 100%);
+  color: #d1d0ca;
+}
+
+body::after {
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,.82) 100%),
+    repeating-linear-gradient(0deg, rgba(210,215,211,.018) 0, rgba(210,215,211,.018) 1px, transparent 1px, transparent 4px);
+  opacity: .72;
+}
+
+.passage {
+  background: linear-gradient(145deg, rgba(17,19,19,.98), rgba(8,10,11,.99));
+  border: 1px solid #353938;
+  border-radius: 3px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.92), inset 0 1px rgba(255,255,255,.025);
+}
+
+h1.scene-title {
+  color: #e2e0da;
+  letter-spacing: .075em;
+  text-shadow: 0 2px 14px rgba(0,0,0,.85);
+}
+
+.scene-meta { border-bottom-color: #383b38; color: #999b95; }
+.scene-meta span { background: rgba(4,6,6,.82); border-color: #343836; }
+.scene-meta .env { color: #a27a72; }
+
+/* Real, wide film-still plates replace the abstract vector scenery. */
+.scene-art-wrap {
+  position: relative;
+  margin: 0 0 1.2em;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #454541;
+  border-radius: 2px;
+  background: #050607;
+  isolation: isolate;
+  box-shadow: 0 18px 45px rgba(0,0,0,.84), 0 2px 0 rgba(255,255,255,.025) inset;
+}
+
+.scene-art-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(.92) contrast(1.12) saturate(.72);
+  transform: scale(1.015);
+  animation: slowFilmPush 28s ease-in-out infinite alternate;
+}
+
+.scene-art-grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.12) 0%, transparent 25%, transparent 62%, rgba(0,0,0,.48) 100%),
+    linear-gradient(90deg, rgba(2,5,6,.22), transparent 32%, transparent 72%, rgba(12,3,4,.18)),
+    radial-gradient(ellipse at center, transparent 46%, rgba(0,0,0,.44) 100%);
+}
+
+.scene-art-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .20;
+  background: repeating-linear-gradient(177deg, transparent 0 19px, rgba(210,214,208,.07) 20px, transparent 21px 43px);
+  mix-blend-mode: screen;
+}
+
+.scene-art-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 52px rgba(0,0,0,.72);
+  border-bottom: 1px solid rgba(150,40,42,.38);
+}
+
+.scene-art-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 1.8em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: .42em .8em;
+  border-top: 1px solid rgba(140,48,48,.46);
+  background: linear-gradient(90deg, rgba(5,7,8,.92), rgba(8,10,10,.77));
+  color: #c3c1b8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .53em;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.scene-art-caption span:last-child {
+  color: #9a5553;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+@keyframes slowFilmPush {
+  from { transform: scale(1.015) translate3d(0,0,0); }
+  to { transform: scale(1.055) translate3d(-.45%, -.25%, 0); }
+}
+
+.choice {
+  background: linear-gradient(100deg, #151817, #0c0f10);
+  border: 1px solid #343936;
+  border-left: 3px solid #5b3030;
+  border-radius: 2px;
+  box-shadow: inset 0 1px rgba(255,255,255,.025);
+}
+.choice:hover {
+  background: linear-gradient(90deg, rgba(100,24,28,.24), #101313);
+  border-left-color: #a33b3e;
+  box-shadow: 0 5px 18px rgba(0,0,0,.36);
+  transform: translateX(2px);
+}
+.choice .num { color: #a95654; }
+.choice .sub { color: #898e89; }
+.choice a { color: #e0dfd8; }
+
+.panic {
+  background: linear-gradient(100deg, rgba(79,20,24,.30), rgba(10,12,12,.78));
+  border-left-color: #87353a;
+  color: #d7c8c4;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.radio {
+  border-left-color: #566d68;
+  background: linear-gradient(90deg, rgba(49,75,69,.16), rgba(12,15,15,.78));
+  color: #b4c4bd;
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .scene-art-wrap { aspect-ratio: 16 / 10; }
+  .scene-art-caption { font-size: .48em; padding: .4em .55em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-art-photo { animation: none !important; }
+}
+
+:: Story JavaScript [script] {"position":"975,1000","size":"100,100"}
+/* Resident Evil: Courier V6 - Passage-Specific Artwork, Survival Horror Audio & Passage Foley Engine */
+setup.ENDINGS = [
+  {
+    "id": "ending_quiet_life",
+    "code": "ENDING 01 // NON-CANON",
+    "title": "A Quiet Life",
+    "desc": "You turned down the Raccoon City delivery, drove home in the snow, and told Michelle you are ready to be a father."
+  },
+  {
+    "id": "ending_skybridge_death",
+    "code": "ENDING 02 // FATALITY",
+    "title": "Dead on the Skybridge",
+    "desc": "You fired your last bullet straight at the fused monster instead of the door behind you. The monster dragged you down into the dark."
+  },
+  {
+    "id": "ending_turned_corridor",
+    "code": "ENDING 03 // INFECTION 100%",
+    "title": "Lost in the Wards",
+    "desc": "Slowed down by detours and blood loss, the virus took over your body in the hospital hallway before you reached the lab."
+  },
+  {
+    "id": "ending_tragic_monster",
+    "code": "ENDING 04 // CANON FILM ENDING",
+    "title": "Tragic Monster",
+    "desc": "You hid your bitten arm and gave them the case, but you mutated seconds too early—knocking the only cure out the window as helicopters arrived."
+  },
+  {
+    "id": "ending_selfless_sacrifice",
+    "code": "ENDING 05 // ALTERNATE ENDING A",
+    "title": "The Selfless Sacrifice",
+    "desc": "You showed your bite at the airlock door and locked yourself outside the glass so Dr. Vance could safely make the cure."
+  },
+  {
+    "id": "ending_true_survivor",
+    "code": "ENDING 06 // ALTERNATE ENDING B",
+    "title": "True Survivor",
+    "desc": "You avoided the bite in the tunnel, delivered the silver case unharmed, and flew out on the rescue chopper to reunite with Michelle."
+  }
+];
+
+/* --- CINEMATIC PHOTO ART SYSTEM ---
+   The old geometric SVG people/creatures are intentionally retired here.
+   Scenes now use embedded photographic plates with a restrained film grade. */
+/* V6 passage-specific artwork: every narrative passage has its own image slot. */
+/* V7: external images in the sibling assets/ folder. Keep assets/ beside the exported HTML. */
+setup.CINEMATIC_ART = {
+  start: 'assets/start.jpg',
+  ending_quiet_life: 'assets/ending_quiet_life.jpg',
+  mountain_road: 'assets/mountain_road.jpg',
+  wilson_crash: 'assets/wilson_crash.jpg',
+  city_blockade_bypass: 'assets/city_blockade_bypass.jpg',
+  farmhouse_arrival: 'assets/farmhouse_arrival.jpg',
+  farm_gate_ram: 'assets/farm_gate_ram.jpg',
+  farm_gate_key: 'assets/farm_gate_key.jpg',
+  tunnel_rv: 'assets/tunnel_rv.jpg',
+  tunnel_bitten: 'assets/tunnel_bitten.jpg',
+  tunnel_clean: 'assets/tunnel_clean.jpg',
+  survivors_alley: 'assets/survivors_alley.jpg',
+  sewer_escape_delayed: 'assets/sewer_escape_delayed.jpg',
+  sewer_escape_fast: 'assets/sewer_escape_fast.jpg',
+  rooftop_voicemail: 'assets/rooftop_voicemail.jpg',
+  hospital_lobby: 'assets/hospital_lobby.jpg',
+  elevator_ambush: 'assets/elevator_ambush.jpg',
+  stairs_ambush: 'assets/stairs_ambush.jpg',
+  check_pre_skybridge: 'assets/check_pre_skybridge.jpg',
+  skybridge_climax: 'assets/skybridge_climax.jpg',
+  skybridge_unarmed_dash: 'assets/skybridge_unarmed_dash.jpg',
+  ending_skybridge_death: 'assets/ending_skybridge_death.jpg',
+  ending_turned_corridor: 'assets/ending_turned_corridor.jpg',
+  skybridge_survived: 'assets/skybridge_survived.jpg',
+  lab_climax: 'assets/lab_climax.jpg',
+  ending_tragic_monster: 'assets/ending_tragic_monster.jpg',
+  ending_selfless_sacrifice: 'assets/ending_selfless_sacrifice.jpg',
+  ending_true_survivor: 'assets/ending_true_survivor.jpg',
+};
+
+setup.CINEMATIC_SCENE_MAP = {
+  start: 'start',
+  ending_quiet_life: 'ending_quiet_life',
+  mountain_road: 'mountain_road',
+  wilson_crash: 'wilson_crash',
+  city_blockade_bypass: 'city_blockade_bypass',
+  farmhouse_arrival: 'farmhouse_arrival',
+  farm_gate_ram: 'farm_gate_ram',
+  farm_gate_key: 'farm_gate_key',
+  tunnel_rv: 'tunnel_rv',
+  tunnel_bitten: 'tunnel_bitten',
+  tunnel_clean: 'tunnel_clean',
+  survivors_alley: 'survivors_alley',
+  sewer_escape_delayed: 'sewer_escape_delayed',
+  sewer_escape_fast: 'sewer_escape_fast',
+  rooftop_voicemail: 'rooftop_voicemail',
+  hospital_lobby: 'hospital_lobby',
+  elevator_ambush: 'elevator_ambush',
+  stairs_ambush: 'stairs_ambush',
+  check_pre_skybridge: 'check_pre_skybridge',
+  skybridge_climax: 'skybridge_climax',
+  skybridge_unarmed_dash: 'skybridge_unarmed_dash',
+  ending_skybridge_death: 'ending_skybridge_death',
+  ending_turned_corridor: 'ending_turned_corridor',
+  skybridge_survived: 'skybridge_survived',
+  lab_climax: 'lab_climax',
+  ending_tragic_monster: 'ending_tragic_monster',
+  ending_selfless_sacrifice: 'ending_selfless_sacrifice',
+  ending_true_survivor: 'ending_true_survivor',
+};
+
+setup.renderSceneArt = function (sceneKey, captionText) {
+  var assetKey = setup.CINEMATIC_SCENE_MAP[sceneKey] || 'city';
+  var photo = setup.CINEMATIC_ART[assetKey] || setup.CINEMATIC_ART.city;
+  var safeCaption = String(captionText || sceneKey)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  var safeScene = String(sceneKey).replace(/[^a-z0-9_-]/gi, '');
+  var html =
+    '<div class="scene-art-wrap scene-art-' + assetKey + '" data-scene="' + safeScene + '">' +
+      '<img class="scene-art-photo" src="' + photo + '" alt="' + safeCaption + '" />' +
+      '<div class="scene-art-grade" aria-hidden="true"></div>' +
+      '<div class="scene-art-caption"><span>' + safeCaption + '</span><span>FIELD STILL // ' + safeScene.toUpperCase() + '</span></div>' +
+    '</div>';
+
+  setTimeout(function () {
+    var passages = document.querySelectorAll('#passages .passage');
+    var active = passages[passages.length - 1];
+    if (!active) return;
+    var meta = active.querySelector('.scene-meta');
+    if (meta && !active.querySelector('.scene-art-wrap')) {
+      meta.insertAdjacentHTML('afterend', html);
+    }
+  }, 0);
+};
+
+/* --- 4. PASSAGE-AWARE AUDIO & FOLEY ENGINE (GUNSHOTS, FOOTSTEPS, CRASHES & MORE) --- */
+setup.AUDIO_PRESETS = {
+  snow_dispatch:       { label: "RADIO STATIC / DISTANT DREAD", mode: "pulse", notes: [55.0, 58.3, 46.2, 51.9], tempoMs: 920, wind: 0.045, sting: "radio", foley: "none" },
+  quiet_snow:          { label: "FALSE CALM / WINTER WIND", mode: "piano", notes: [196.0, 174.6, 146.8, 164.8], tempoMs: 1450, wind: 0.018, sting: "heartbeat", foley: "none" },
+  blizzard_highway:    { label: "WHITEOUT / ENGINE DREAD", mode: "pulse", notes: [49.0, 46.2, 55.0, 41.2], tempoMs: 285, wind: 0.055, sting: "crash", foley: "none" },
+  siren_terror:        { label: "SIREN, GUNSHOT & AMBUSH",   mode: "pulse",    notes: [110.0, 116.5, 110.0, 82.4], tempoMs: 260,  wind: 0.015, sting: "siren",     foley: "gunshot" },
+  city_burning:        { label: "SPRINT & BURNING OVERPASS", mode: "pulse",    notes: [65.4, 65.4, 77.8, 58.3],    tempoMs: 320,  wind: 0.025, sting: "crash",     foley: "footsteps" },
+  monster_siege:       { label: "FUSED HORROR / SUB-BASS", mode: "pulse", notes: [41.2, 46.2, 38.9, 43.7], tempoMs: 185, wind: 0.035, sting: "screech", foley: "gunshot" },
+  farm_gate_crash:     { label: "GATE SLAM & SPRINT",        mode: "pulse",    notes: [61.7, 65.4, 61.7, 46.2],    tempoMs: 240,  wind: 0.018, sting: "crash",     foley: "footsteps" },
+  pickup_getaway:      { label: "HIGHWAY 19 SPRINT",         mode: "pulse",    notes: [82.4, 98.0, 110.0, 98.0],   tempoMs: 300,  wind: 0.018, sting: "none",      foley: "footsteps" },
+  dark_tunnel:         { label: "TUNNEL / BREATH IN THE DARK", mode: "foley", notes: [55.0, 82.4], tempoMs: 1450, wind: 0.04, sting: "screech", foley: "drip" },
+  infection_pulse:     { label: "BITE & T-VIRUS PULSE",      mode: "foley",    notes: [65.0, 52.0],                tempoMs: 780,  wind: 0.009, sting: "heartbeat", foley: "heartbeat" },
+  tunnel_escape_clean: { label: "TUNNEL SPRINT & ASH",       mode: "piano",    notes: [196.0, 233.1, 293.7, 261.6],tempoMs: 1200, wind: 0.018, sting: "screech",   foley: "footsteps" },
+  alley_ambush:        { label: "5TH & WARREN AMBUSH",       mode: "pulse",    notes: [69.3, 73.4, 69.3, 51.9],    tempoMs: 250,  wind: 0.015, sting: "crash",     foley: "gunshot" },
+  sewer_drips:         { label: "SEWER SPLASH & SPRINT",     mode: "foley",    notes: [659.3, 523.3],              tempoMs: 1650, wind: 0.009, sting: "drip",      foley: "footsteps" },
+  underpass_sprint:    { label: "CULVERT SPRINT",            mode: "pulse",    notes: [98.0, 98.0, 116.5, 87.3],   tempoMs: 290,  wind: 0.014, sting: "none",      foley: "footsteps" },
+  melancholy_wind:     { label: "LAST SIGNAL / FUNERAL DRONE", mode: "piano", notes: [146.8, 138.6, 110.0, 123.5], tempoMs: 1500, wind: 0.035, sting: "radio", foley: "none" },
+  hospital_lockdown:   { label: "LOCKDOWN / SIREN DRONE", mode: "pulse", notes: [55.0, 58.3, 49.0, 46.2], tempoMs: 430, wind: 0.04, sting: "siren", foley: "alarm" },
+  elevator_acid:       { label: "SHAFT TRAP & ACID HISS",    mode: "pulse",    notes: [58.3, 61.7, 55.0, 46.2],    tempoMs: 210,  wind: 0.022, sting: "crash",     foley: "acid" },
+  stairs_heartbeat:    { label: "28-FLIGHT CLIMB & STEPS",   mode: "foley",    notes: [72.0, 55.0],                tempoMs: 640,  wind: 0.016, sting: "heartbeat", foley: "footsteps" },
+  maternity_swarm:     { label: "WARD 20 SPRINT & SWARM",    mode: "pulse",    notes: [55.0, 58.3, 61.7, 49.0],    tempoMs: 200,  wind: 0.020, sting: "screech",   foley: "footsteps" },
+  climax_alarm:        { label: "SKYBRIDGE / PANIC COUNTDOWN", mode: "pulse", notes: [55.0, 58.3, 65.4, 49.0], tempoMs: 165, wind: 0.05, sting: "alarm", foley: "none" },
+  skybridge_shatter:   { label: "GLASS SHATTER & SPRINT",    mode: "pulse",    notes: [82.4, 73.4, 65.4, 55.0],    tempoMs: 190,  wind: 0.030, sting: "shatter",   foley: "footsteps" },
+  skybridge_fall:      { label: "SHOT, SHATTER & FALL",      mode: "flatline", notes: [220.0],                     tempoMs: 2400, wind: 0.010, sting: "gunshot",   foley: "shatter" },
+  turned_flatline:     { label: "100% SATURATION // MUTATED",mode: "flatline", notes: [146.8],                     tempoMs: 2200, wind: 0.010, sting: "screech",   foley: "none" },
+  airlock_relief:      { label: "FINAL SHOT & AIRLOCK",      mode: "piano",    notes: [261.6, 311.1, 392.0, 466.2],tempoMs: 1100, wind: 0.006, sting: "gunshot",   foley: "chime" },
+  lab_countdown:       { label: "90 SECONDS / HEART-POUNDING", mode: "pulse", notes: [73.4, 82.4, 65.4, 55.0], tempoMs: 155, wind: 0.045, sting: "heartbeat", foley: "none" },
+  tragic_outro:        { label: "SHATTER & FALLING CURE",    mode: "piano",    notes: [174.6, 207.7, 261.6, 196.0],tempoMs: 1500, wind: 0.018, sting: "shatter",   foley: "screech" },
+  sacrifice_elegy:     { label: "AIRLOCK ELEGY",             mode: "piano",    notes: [220.0, 261.6, 329.6, 392.0],tempoMs: 1400, wind: 0.007, sting: "chime",     foley: "none" },
+  dawn_evac:           { label: "DAWN RESCUE CHOPPER",       mode: "piano",    notes: [293.7, 369.9, 440.0, 587.3],tempoMs: 1050, wind: 0.018, sting: "chime",     foley: "none" }
+};
+
+setup._synth = setup._synth || { ctx: null, nodes: null, currentKey: null, muted: false, step: 0 };
+
+setup.updateAudioHudLabel = function (text) {
+  setTimeout(function () {
+    var el = document.getElementById("hud-track-name");
+    if (el) el.textContent = text;
+  }, 10);
+};
+
+setup.toggleMuteFromHud = function () {
+  var next = !Boolean(State.variables.audioMuted);
+  State.variables.audioMuted = next;
+  setup.setAudioMuted(next);
+  var btn = document.getElementById("hud-mute-btn");
+  if (btn) btn.textContent = next ? "🔇 UNMUTE AUDIO" : "🔊 MUTE AUDIO";
+};
+
+setup._stopSynth = function () {
+  var s = setup._synth;
+  if (s.nodes) {
+    try {
+      if (s.nodes.timer) clearInterval(s.nodes.timer);
+      if (s.nodes.noiseSrc) s.nodes.noiseSrc.stop();
+      if (s.nodes.droneA) s.nodes.droneA.stop();
+      if (s.nodes.droneB) s.nodes.droneB.stop();
+      s.nodes.masterGain.disconnect();
+    } catch (e) {}
+    s.nodes = null;
+  }
+};
+
+/* Standalone Foley & SFX Generator (gunshot, footsteps, crash, shatter, acid, etc.) */
+setup.playSfx = function (sfxType) {
+  if (setup._synth.muted || !sfxType || sfxType === "none") return;
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  if (!setup._synth.ctx) setup._synth.ctx = new AudioCtx();
+  var ctx = setup._synth.ctx;
+  if (ctx.state === "suspended") ctx.resume().catch(function () {});
+
+  var now = ctx.currentTime;
+  var out = ctx.createGain();
+  out.gain.value = 0.28;
+  out.connect(ctx.destination);
+
+  if (sfxType === "gunshot") {
+    /* Sharp transient crack + low punch */
+    var len = Math.floor(ctx.sampleRate * 0.22);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.035));
+    }
+    var noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    var bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(1400, now);
+    bp.Q.value = 0.7;
+    var nGain = ctx.createGain();
+    nGain.gain.setValueAtTime(0.9, now);
+    nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.21);
+    noise.connect(bp); bp.connect(nGain); nGain.connect(out);
+    noise.start(now);
+
+    var punch = ctx.createOscillator();
+    var pGain = ctx.createGain();
+    punch.type = "triangle";
+    punch.frequency.setValueAtTime(165, now);
+    punch.frequency.exponentialRampToValueAtTime(34, now + 0.14);
+    pGain.gain.setValueAtTime(0.85, now);
+    pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    punch.connect(pGain); pGain.connect(out);
+    punch.start(now); punch.stop(now + 0.16);
+  } else if (sfxType === "footstep") {
+    var stepOsc = ctx.createOscillator();
+    var stepGain = ctx.createGain();
+    stepOsc.type = "sine";
+    stepOsc.frequency.setValueAtTime(105 + Math.random() * 22, now);
+    stepOsc.frequency.exponentialRampToValueAtTime(36, now + 0.085);
+    stepGain.gain.setValueAtTime(0.45, now);
+    stepGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    stepOsc.connect(stepGain); stepGain.connect(out);
+    stepOsc.start(now); stepOsc.stop(now + 0.095);
+  } else if (sfxType === "crash") {
+    var cLen = Math.floor(ctx.sampleRate * 0.45);
+    var cBuf = ctx.createBuffer(1, cLen, ctx.sampleRate);
+    var cData = cBuf.getChannelData(0);
+    for (var j = 0; j < cLen; j++) {
+      cData[j] = (Math.random() * 2 - 1) * Math.exp(-j / (ctx.sampleRate * 0.12));
+    }
+    var cNoise = ctx.createBufferSource();
+    cNoise.buffer = cBuf;
+    var lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(520, now);
+    lp.frequency.exponentialRampToValueAtTime(90, now + 0.42);
+    var cGain = ctx.createGain();
+    cGain.gain.setValueAtTime(0.85, now);
+    cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+    cNoise.connect(lp); lp.connect(cGain); cGain.connect(out);
+    cNoise.start(now);
+  } else if (sfxType === "shatter") {
+    var sLen = Math.floor(ctx.sampleRate * 0.38);
+    var sBuf = ctx.createBuffer(1, sLen, ctx.sampleRate);
+    var sData = sBuf.getChannelData(0);
+    for (var k = 0; k < sLen; k++) {
+      var sparkle = (Math.random() > 0.88) ? (Math.random() * 2 - 1) * 1.4 : (Math.random() * 2 - 1) * 0.4;
+      sData[k] = sparkle * Math.exp(-k / (ctx.sampleRate * 0.11));
+    }
+    var sNoise = ctx.createBufferSource();
+    sNoise.buffer = sBuf;
+    var hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(2200, now);
+    var sGain = ctx.createGain();
+    sGain.gain.setValueAtTime(0.65, now);
+    sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+    sNoise.connect(hp); hp.connect(sGain); sGain.connect(out);
+    sNoise.start(now);
+  } else if (sfxType === "acid") {
+    var aLen = Math.floor(ctx.sampleRate * 0.4);
+    var aBuf = ctx.createBuffer(1, aLen, ctx.sampleRate);
+    var aData = aBuf.getChannelData(0);
+    for (var m = 0; m < aLen; m++) {
+      aData[m] = (Math.random() * 2 - 1) * (0.4 + 0.6 * Math.sin(m * 0.04));
+    }
+    var aNoise = ctx.createBufferSource();
+    aNoise.buffer = aBuf;
+    var bpAcid = ctx.createBiquadFilter();
+    bpAcid.type = "bandpass";
+    bpAcid.frequency.setValueAtTime(3400, now);
+    bpAcid.Q.value = 3.2;
+    var aGain = ctx.createGain();
+    aGain.gain.setValueAtTime(0.32, now);
+    aGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+    aNoise.connect(bpAcid); bpAcid.connect(aGain); aGain.connect(out);
+    aNoise.start(now);
+  } else if (sfxType === "heartbeat" || sfxType === "roar" || sfxType === "metal" || sfxType === "whisper") {
+    var duration = sfxType === "roar" ? 1.15 : (sfxType === "metal" ? 0.7 : 0.42);
+    var n = Math.floor(ctx.sampleRate * duration);
+    var b = ctx.createBuffer(1, n, ctx.sampleRate);
+    var d = b.getChannelData(0);
+    for (var q=0;q<n;q++) d[q]=(Math.random()*2-1)*Math.pow(1-q/n, sfxType === "whisper" ? .45 : 1.8);
+    var src=ctx.createBufferSource(); src.buffer=b;
+    var filt=ctx.createBiquadFilter();
+    filt.type=sfxType === "whisper" ? "bandpass" : (sfxType === "metal" ? "highpass" : "lowpass");
+    filt.frequency.value=sfxType === "whisper" ? 1250 : (sfxType === "metal" ? 1800 : 210);
+    var g2=ctx.createGain(); g2.gain.setValueAtTime(sfxType === "roar" ? .75 : .38,now);
+    g2.gain.exponentialRampToValueAtTime(.001,now+duration);
+    src.connect(filt); filt.connect(g2); g2.connect(out); src.start(now);
+    if (sfxType === "heartbeat") {
+      var th=ctx.createOscillator(), tg=ctx.createGain(); th.type="sine"; th.frequency.setValueAtTime(72,now); th.frequency.exponentialRampToValueAtTime(34,now+.18);
+      tg.gain.setValueAtTime(.55,now); tg.gain.exponentialRampToValueAtTime(.001,now+.22); th.connect(tg); tg.connect(out); th.start(now); th.stop(now+.23);
+    }
+    if (sfxType === "roar") {
+      var growl=ctx.createOscillator(), gg=ctx.createGain(); growl.type="sawtooth"; growl.frequency.setValueAtTime(92,now); growl.frequency.exponentialRampToValueAtTime(28,now+duration);
+      gg.gain.setValueAtTime(.22,now); gg.gain.exponentialRampToValueAtTime(.001,now+duration); growl.connect(gg); gg.connect(out); growl.start(now); growl.stop(now+duration);
+    }
+  }
+};
+
+setup._playTransitionSting = function (ctx, masterGain, stingType) {
+  if (!ctx || !masterGain || setup._synth.muted || !stingType || stingType === "none") return;
+  if (stingType === "gunshot" || stingType === "crash" || stingType === "shatter" || stingType === "acid" || stingType === "roar" || stingType === "metal" || stingType === "whisper" || stingType === "heartbeat") {
+    setup.playSfx(stingType);
+    return;
+  }
+
+  var now = ctx.currentTime;
+  var osc = ctx.createOscillator();
+  var g = ctx.createGain();
+  osc.connect(g);
+  g.connect(masterGain);
+
+  if (stingType === "radio") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(1320, now);
+    osc.frequency.setValueAtTime(1040, now + 0.08);
+    g.gain.setValueAtTime(0.22, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.start(now); osc.stop(now + 0.19);
+  } else if (stingType === "siren") {
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(480, now);
+    osc.frequency.linearRampToValueAtTime(840, now + 0.35);
+    osc.frequency.linearRampToValueAtTime(520, now + 0.75);
+    g.gain.setValueAtTime(0.24, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    osc.start(now); osc.stop(now + 0.82);
+  } else if (stingType === "screech") {
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(620, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.45);
+    g.gain.setValueAtTime(0.26, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+    osc.start(now); osc.stop(now + 0.5);
+  } else if (stingType === "alarm") {
+    osc.type = "square";
+    osc.frequency.setValueAtTime(880, now);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.start(now); osc.stop(now + 0.26);
+  } else if (stingType === "chime") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(587.3, now);
+    g.gain.setValueAtTime(0.18, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    osc.start(now); osc.stop(now + 0.92);
+  } else if (stingType === "drip") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(680, now);
+    osc.frequency.exponentialRampToValueAtTime(1260, now + 0.11);
+    g.gain.setValueAtTime(0.22, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    osc.start(now); osc.stop(now + 0.14);
+  } else if (stingType === "heartbeat") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(68, now);
+    osc.frequency.exponentialRampToValueAtTime(32, now + 0.2);
+    g.gain.setValueAtTime(0.45, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.start(now); osc.stop(now + 0.24);
+  }
+};
+
+setup._triggerStepNote = function (ctx, masterGain, preset, stepIdx) {
+  if (!ctx || !masterGain || setup._synth.muted) return;
+
+  /* Layered contextual foley on steps */
+  if (preset.foley === "footsteps") {
+    setup.playSfx("footstep");
+  } else if (preset.foley === "gunshot" && stepIdx % 4 === 2) {
+    setup.playSfx("gunshot");
+  } else if (preset.foley === "acid" && stepIdx % 3 === 1) {
+    setup.playSfx("acid");
+  } else if (preset.foley === "shatter" && stepIdx % 4 === 1) {
+    setup.playSfx("shatter");
+  }
+
+  var now = ctx.currentTime;
+  var notes = preset.notes || [220];
+  var freq = notes[stepIdx % notes.length];
+
+  var osc = ctx.createOscillator();
+  var filter = ctx.createBiquadFilter();
+  var g = ctx.createGain();
+
+  osc.connect(filter);
+  filter.connect(g);
+  g.connect(masterGain);
+
+  if (preset.mode === "piano") {
+    osc.type = (stepIdx % 2 === 0) ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(920, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.24, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+    osc.start(now); osc.stop(now + 1.18);
+  } else if (preset.mode === "pulse") {
+    osc.type = (stepIdx % 4 === 0) ? "sawtooth" : "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(stepIdx % 2 === 0 ? 520 : 340, now);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(stepIdx % 4 === 0 ? 0.34 : 0.22, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+    osc.start(now); osc.stop(now + 0.2);
+  } else if (preset.mode === "foley") {
+    if (freq < 100) {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(30, now + 0.16);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(180, now);
+      g.gain.setValueAtTime(0.42, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now); osc.stop(now + 0.2);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.12);
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(freq * 1.2, now);
+      g.gain.setValueAtTime(0.2, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+  } else if (preset.mode === "flatline") {
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(420, now);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    osc.start(now); osc.stop(now + 0.92);
+  }
+};
+
+setup._startSynth = function (key) {
+  var preset = setup.AUDIO_PRESETS[key];
+  if (!preset) return;
+
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  if (!setup._synth.ctx) {
+    setup._synth.ctx = new AudioCtx();
+  }
+  var ctx = setup._synth.ctx;
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(function () {});
+  }
+
+  setup._stopSynth();
+  setup._synth.step = 0;
+
+  var masterGain = ctx.createGain();
+  masterGain.gain.value = setup._synth.muted ? 0 : 0.16;
+  masterGain.connect(ctx.destination);
+
+  var bufferSize = ctx.sampleRate * 2;
+  var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  var output = noiseBuffer.getChannelData(0);
+  for (var i = 0; i < bufferSize; i++) {
+    output[i] = Math.random() * 2 - 1;
+  }
+  var noiseSrc = ctx.createBufferSource();
+  noiseSrc.buffer = noiseBuffer;
+  noiseSrc.loop = true;
+
+  var noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = "bandpass";
+  noiseFilter.frequency.value = 380;
+
+  var noiseGain = ctx.createGain();
+  noiseGain.gain.value = preset.wind || 0.01;
+
+  /* Layered horror bed: detuned sub drone plus slow, unstable upper tone. */
+  var droneA = ctx.createOscillator();
+  var droneB = ctx.createOscillator();
+  var droneGain = ctx.createGain();
+  var droneFilter = ctx.createBiquadFilter();
+  droneA.type = "sawtooth"; droneB.type = "triangle";
+  droneA.frequency.value = (preset.notes && preset.notes[0] ? preset.notes[0] : 55) / 2;
+  droneB.frequency.value = droneA.frequency.value * 1.006;
+  droneFilter.type = "lowpass"; droneFilter.frequency.value = 145;
+  droneGain.gain.value = preset.mode === "piano" ? 0.035 : 0.075;
+  droneA.connect(droneFilter); droneB.connect(droneFilter);
+  droneFilter.connect(droneGain); droneGain.connect(masterGain);
+  droneA.start(); droneB.start();
+
+  noiseSrc.connect(noiseFilter);
+  noiseFilter.connect(noiseGain);
+  noiseGain.connect(masterGain);
+  noiseSrc.start();
+
+  setup._playTransitionSting(ctx, masterGain, preset.sting);
+  setup._triggerStepNote(ctx, masterGain, preset, 0);
+
+  var timer = setInterval(function () {
+    setup._synth.step += 1;
+    setup._triggerStepNote(ctx, masterGain, preset, setup._synth.step);
+  }, preset.tempoMs || 800);
+
+  setup._synth.nodes = {
+    noiseSrc: noiseSrc,
+    droneA: droneA,
+    droneB: droneB,
+    masterGain: masterGain,
+    timer: timer
+  };
+};
+
+/* Browser autoplay policy: begin the queued score on the first deliberate player input. */
+setup._audioUnlockBound = setup._audioUnlockBound || false;
+if (!setup._audioUnlockBound) {
+  setup._audioUnlockBound = true;
+  document.addEventListener("pointerdown", function () {
+    var sy = setup._synth;
+    if (sy && sy.ctx && sy.ctx.state === "suspended") sy.ctx.resume().catch(function () {});
+    if (sy && sy.currentKey && (!sy.nodes || !sy.nodes.masterGain)) setup._startSynth(sy.currentKey);
+  }, { once: true });
+  document.addEventListener("keydown", function () {
+    var sy = setup._synth;
+    if (sy && sy.ctx && sy.ctx.state === "suspended") sy.ctx.resume().catch(function () {});
+    if (sy && sy.currentKey && (!sy.nodes || !sy.nodes.masterGain)) setup._startSynth(sy.currentKey);
+  }, { once: true });
+}
+
+setup.playSceneAudio = function (trackKey) {
+  var preset = setup.AUDIO_PRESETS[trackKey];
+  if (!preset) return;
+
+  setup._synth.muted = Boolean(State.variables.audioMuted);
+  setup._synth.currentKey = trackKey;
+  setup.updateAudioHudLabel(setup._synth.muted ? "MUTED" : preset.label);
+
+  try {
+    setup._startSynth(trackKey);
+  } catch (e) {}
+};
+
+setup.setAudioMuted = function (muted) {
+  setup._synth.muted = Boolean(muted);
+  if (setup._synth.nodes && setup._synth.nodes.masterGain && setup._synth.ctx) {
+    setup._synth.nodes.masterGain.gain.setTargetAtTime(
+      setup._synth.muted ? 0 : 0.16,
+      setup._synth.ctx.currentTime,
+      0.04
+    );
+  }
+  var preset = setup.AUDIO_PRESETS[setup._synth.currentKey];
+  setup.updateAudioHudLabel(setup._synth.muted ? "MUTED" : (preset ? preset.label : "ACTIVE"));
+};
+
+/* Trigger contextual choice SFX (gunshots when firing/shooting, footsteps when running/sprinting) */
+$(document).on("click", ".choice a, .choice .macro-link", function () {
+  var txt = ($(this).text() || "").toLowerCase();
+  if (txt.indexOf("fire") !== -1 || txt.indexOf("shoot") !== -1) {
+    setup.playSfx("gunshot");
+  } else if (txt.indexOf("run") !== -1 || txt.indexOf("sprint") !== -1 || txt.indexOf("climb") !== -1 || txt.indexOf("shortcut") !== -1 || txt.indexOf("culvert") !== -1) {
+    setup.playSfx("footstep");
+  } else if (txt.indexOf("ram") !== -1 || txt.indexOf("driving") !== -1) {
+    setup.playSfx("crash");
+  }
+});
+
+/* --- 5. ENDINGS ARCHIVE --- */
+setup.endingsUnlocked = function () {
+  try {
+    var v = (State.metadata && State.metadata.has && State.metadata.has("endings"))
+      ? State.metadata.get("endings")
+      : (typeof recall === "function" ? recall("endings") : null);
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+};
+setup.saveEndings = function (list) {
+  try {
+    if (State.metadata && State.metadata.set) State.metadata.set("endings", list);
+    else if (typeof memorize === "function") memorize("endings", list);
+  } catch (e) {}
+};
+setup.unlockEnding = function (id) {
+  var list = setup.endingsUnlocked().slice();
+  if (list.indexOf(id) === -1) { list.push(id); setup.saveEndings(list); }
+};
+setup.clearEndings = function () { setup.saveEndings([]); };
+setup.openEndings = function () {
+  Dialog.setup("Survival Archive & Endings", "endings-dialog");
+  Dialog.wiki(Story.get("EndingsArchive").text);
+  Dialog.open();
+};
